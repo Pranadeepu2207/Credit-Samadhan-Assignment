@@ -1,0 +1,189 @@
+:root {
+  --rose-deep: rgb(203, 112, 135);
+  --rose-soft: rgb(237, 190, 202);
+  --pink-blush: rgb(255, 214, 220);
+  --cream-warm: rgb(255, 241, 228);
+  --text-dark: rgb(58, 28, 36);
+  --text-muted: rgb(110, 62, 75);
+  --error-text: rgb(166, 38, 68);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--text-dark);
+  background-color: var(--cream-warm);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.calculator-card {
+  width: 100%;
+  max-width: 760px;
+  background-color: var(--pink-blush);
+  border: 2px solid var(--rose-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(203, 112, 135, 0.16);
+}
+
+.calculator-header {
+  background-color: var(--rose-deep);
+  padding: 1.35rem 1.75rem;
+}
+
+.calculator-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--cream-warm);
+  letter-spacing: -0.01em;
+}
+
+.calculator-body {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  padding: 1.75rem;
+}
+
+.calculator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.field-control {
+  display: flex;
+  align-items: center;
+  background-color: var(--cream-warm);
+  border: 1.5px solid var(--rose-soft);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-control:focus-within {
+  border-color: var(--rose-deep);
+  box-shadow: 0 0 0 3px rgba(203, 112, 135, 0.25);
+}
+
+.field-control-error {
+  border-color: var(--error-text);
+}
+
+.field-affix {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--rose-soft);
+  user-select: none;
+}
+
+.field-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.field-input::placeholder {
+  color: rgba(110, 62, 75, 0.5);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--error-text);
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--cream-warm);
+  border: 1.5px solid var(--rose-soft);
+  border-radius: 14px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: var(--pink-blush);
+  border: 1px solid var(--rose-soft);
+}
+
+.summary-item-primary {
+  background-color: var(--rose-deep);
+  border-color: var(--rose-deep);
+}
+
+.summary-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.summary-item-primary .summary-label {
+  color: var(--cream-warm);
+  opacity: 0.92;
+}
+
+.summary-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  word-break: break-word;
+}
+
+.summary-value-primary {
+  font-size: 1.65rem;
+  color: var(--cream-warm);
+}
+
+@media (max-width: 680px) {
+  .calculator-body {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
